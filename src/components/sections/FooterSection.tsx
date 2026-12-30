@@ -12,9 +12,12 @@ const springConfig = {
 
 const navLinks = [
   { path: "~/home", label: "Home", href: "/" },
+  { path: "~/quiz", label: "Workflow quiz", href: "/quiz" },
   { path: "~/audit", label: "Free Audit", href: "/audit" },
-  { path: "~/vault", label: "Vault", href: "/vault" },
-  { path: "~/auth", label: "Login", href: "/auth" },
+  { path: "~/partnership", label: "Monthly partnership", href: "/partnership" },
+  { path: "~/about", label: "About Dre", href: "/about" },
+  { path: "~/products", label: "Developer products", href: "/products" },
+  { path: "~/blog", label: "Field notes", href: "/blog" },
 ];
 
 const socialLinks = [
@@ -57,7 +60,7 @@ export const FooterSection = () => {
               className="h-10 mb-4"
             />
             <p className="text-muted-foreground text-sm mb-4">
-              Building intelligent systems that scale.
+              Custom AI agents and integrations for local businesses in Fort Smith and across Arkansas.
             </p>
             <p className="font-mono text-xs text-primary/60">
               Built with love & automation

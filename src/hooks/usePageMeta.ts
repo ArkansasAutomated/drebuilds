@@ -26,6 +26,10 @@ export const usePageMeta = ({ title, description, canonical, schema }: PageMeta)
     setMeta('meta[property="og:title"]', "property=og:title", title);
     setMeta('meta[property="og:description"]', "property=og:description", description);
     setMeta('meta[property="og:url"]', "property=og:url", canonical);
+    setMeta('meta[property="og:image"]', "property=og:image", "https://www.drebuilds.online/og-card.png");
+    setMeta('meta[name="twitter:image"]', "name=twitter:image", "https://www.drebuilds.online/og-card.png");
+    setMeta('meta[name="twitter:title"]', "name=twitter:title", title);
+    setMeta('meta[name="twitter:description"]', "name=twitter:description", description);
 
     let canonicalLink = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonicalLink) {

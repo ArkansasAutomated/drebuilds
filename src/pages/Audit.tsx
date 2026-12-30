@@ -3,14 +3,15 @@ import { AuditHero } from "@/components/audit/AuditHero";
 import { AuditForm } from "@/components/audit/AuditForm";
 import { AuditSuccess } from "@/components/audit/AuditSuccess";
 import { BlinkingCursor } from "@/components/ui/BlinkingCursor";
+import { SiteNav } from "@/components/layout/SiteNav";
+import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
 
 const Audit = () => {
   const { status, errorMessage, submit, reset } = useAuditLeadSubmission();
 
   return (
-    <main className="relative min-h-screen bg-background bg-grid bg-noise">
-      {/* Decorative background grid + noise */}
-
+    <main className="relative min-h-screen bg-background bg-grid bg-noise pb-24 md:pb-0">
+      <SiteNav />
       <div className="relative z-10">
         {status !== "success" ? (
           <>
@@ -28,11 +29,12 @@ const Audit = () => {
         {/* Footer hint */}
         <div className="container mx-auto px-6 max-w-3xl pb-12">
           <p className="font-mono text-xs text-muted-foreground text-center">
-            <span className="text-primary/60">$</span> DREBUILDS &mdash; Arkansas AI Automation
+            <span className="text-primary/60">$</span> DREBUILDS Arkansas AI Automation
             <BlinkingCursor className="align-middle" />
           </p>
         </div>
       </div>
+      <MobileCtaBar />
     </main>
   );
 };

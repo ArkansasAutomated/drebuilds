@@ -1,25 +1,30 @@
 # DREBUILDS
 
-> DREBUILDS designs and implements practical AI agents and workflow automation for Arkansas businesses.
+> Dre Brassfield sets up custom AI agents, AI integrations, and Grok Bot for local businesses from Fort Smith, Arkansas.
 
-## Primary services
+## Primary offers
 
-- [AI agents](https://www.drebuilds.online/services/ai-agents): Controlled agents for customer service, internal knowledge, operations, and sales support.
-- [Workflow automation](https://www.drebuilds.online/services/workflow-automation): Reliable connections between forms, email, spreadsheets, CRMs, accounting tools, and business systems.
-- [Automated lead follow-up](https://www.drebuilds.online/services/lead-follow-up): Lead capture, qualification, routing, scheduling, and follow-up.
-- [Document automation](https://www.drebuilds.online/services/document-automation): Extraction, validation, routing, and human review for business documents.
-- [AI consulting](https://www.drebuilds.online/services/ai-consulting): Opportunity audits, solution design, governance, pilots, and implementation.
+- [Custom AI agents](https://www.drebuilds.online/services/ai-agents): Agents that follow approved steps and hand exceptions to a person.
+- [AI integrations](https://www.drebuilds.online/services/ai-integrations): Connections between phones, inboxes, calendars, forms, and business software.
+- [Grok Bot setup](https://www.drebuilds.online/services/grok-bot-setup): Independent setup help from Dre. Not an official partnership page.
+- [Monthly partnership](https://www.drebuilds.online/partnership): Ongoing monthly help after the first workflow is live. Pricing is discussed directly.
+- [Workflow quiz](https://www.drebuilds.online/quiz): See which workflow to automate first. Results show without contact information.
 
-## Arkansas service areas
+## Industry examples
 
-Fort Smith, Little Rock, Fayetteville, Bentonville, Rogers, Springdale, Jonesboro, Conway, and organizations statewide.
+- [Home services and trades](https://www.drebuilds.online/industries/home-services)
+- [Dental and medical offices](https://www.drebuilds.online/industries/dental-medical): Patient data needs compliant tools and agreements. DREBUILDS does not claim HIPAA compliance.
 
-## Approach
+## Other services
 
-DREBUILDS starts with a measurable business workflow. Systems are designed with permissions, validation, logging, exception handling, and human approval where judgment matters. DREBUILDS works with existing software whenever practical.
+- [Workflow automation](https://www.drebuilds.online/services/workflow-automation)
+- [Lead follow-up](https://www.drebuilds.online/services/lead-follow-up)
+- [Document automation](https://www.drebuilds.online/services/document-automation)
+- [AI consulting](https://www.drebuilds.online/services/ai-consulting)
 
 ## Contact
 
+- [About Dre](https://www.drebuilds.online/about)
 - [Free automation audit](https://www.drebuilds.online/audit)
 - Phone: +1-479-221-0524
 - Email: andrebrassfield@gmail.com

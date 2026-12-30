@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const HOST = "https://www.drebuilds.online";
@@ -36,16 +36,52 @@ export function parseSeoPages(source) {
   return pages;
 }
 
-export function publicRoutes(seoPages) {
+export function parseIndustryPages(source) {
+  const pages = [];
+  const start = source.indexOf("export const industryPages");
+  if (start < 0) return pages;
+  const slice = source.slice(start);
+  const re =
+    /slug:\s*"([^"]+)"[\s\S]*?title:\s*"([^"]+)"[\s\S]*?description:\s*"([^"]+)"[\s\S]*?intro:\s*"([^"]+)"/g;
+  let match;
+  while ((match = re.exec(slice))) {
+    pages.push({
+      path: `/industries/${match[1]}`,
+      title: match[2],
+      description: match[3],
+      intro: match[4],
+    });
+  }
+  return pages;
+}
+
+export function parseBlogPosts(blogDir, readFile, listFiles) {
+  return listFiles(blogDir)
+    .filter((name) => name.endsWith(".md"))
+    .map((name) => {
+      const raw = readFile(`${blogDir}/${name}`);
+      const title = raw.match(/^title:\s*"([^"]+)"/m)?.[1] || name.replace(/\.md$/, "");
+      const slug = name.replace(/\.md$/, "");
+      return {
+        path: `/blog/${slug}`,
+        title: `${title} | DREBUILDS`,
+        description: `${title}. Field notes from Dre Builds.`,
+        intro: title,
+        h1: title,
+      };
+    });
+}
+
+export function publicRoutes(seoPages, industryPages = [], blogPosts = []) {
   return [
     {
       path: "/",
       title: "AI Automation for Arkansas Businesses | DREBUILDS",
       description:
-        "DREBUILDS builds practical AI agents and workflow automation for Arkansas businesses. Automate lead follow-up, documents, reporting, scheduling, and operations.",
+        "Dre Brassfield sets up custom AI agents, AI integrations, and Grok Bot for local businesses in Fort Smith and across Arkansas.",
       intro:
-        "DREBUILDS builds practical AI agents and workflow automation for Arkansas businesses.",
-      h1: "AI Automation for Arkansas Businesses",
+        "Dre sets up custom AI agents and integrations for local businesses in Fort Smith and across Arkansas.",
+      h1: "Put AI to work for your business",
     },
     {
       path: "/audit",
@@ -56,10 +92,82 @@ export function publicRoutes(seoPages) {
         "Start with a free automation audit. DREBUILDS maps the handoffs slowing your Arkansas business down and recommends the first workflow worth automating.",
       h1: "Free Automation Audit",
     },
+    {
+      path: "/quiz",
+      title: "Which workflow should you automate first? | DREBUILDS",
+      description:
+        "A short quiz for local business owners. See which workflow to automate first and a labeled estimate of staff time.",
+      intro:
+        "Answer six questions and see which workflow to automate first. Contact information is not required to view the result.",
+      h1: "Which workflow should you automate first?",
+    },
+    {
+      path: "/partnership",
+      title: "Monthly AI partnership for local businesses | DREBUILDS",
+      description:
+        "Ongoing monthly help from Dre Brassfield after the first AI workflow is live. Pricing is discussed directly.",
+      intro:
+        "A monthly partnership for local businesses after the first workflow is live.",
+      h1: "A monthly partnership after the first workflow is live",
+    },
+    {
+      path: "/about",
+      title: "About Dre Brassfield | DREBUILDS",
+      description:
+        "Andre Brassfield is based in Fort Smith, Arkansas. He has about 10 years in sales and is a co-founder of River Valley Insider.",
+      intro:
+        "Andre Brassfield is based in Fort Smith, Arkansas, and sets up AI agents and integrations for local businesses.",
+      h1: "Andre Dre Brassfield",
+    },
+    {
+      path: "/products",
+      title: "Developer products | DREBUILDS",
+      description:
+        "Developer products from Dre Builds, including the Experience Buffer Dataset, Programmatic SEO Engine, and Cold Outreach Agent Framework.",
+      intro:
+        "Developer products for builders. Local business owners should start with the audit or the workflow quiz.",
+      h1: "Developer products",
+    },
+    {
+      path: "/blog",
+      title: "Field notes | DREBUILDS",
+      description: "Field notes from Dre Builds on automation and related technical topics.",
+      intro: "Field notes from Dre Builds.",
+      h1: "Blog",
+    },
+    {
+      path: "/auth",
+      title: "Login | DREBUILDS",
+      description: "Admin login for DREBUILDS.",
+      intro: "Admin login.",
+      h1: "Login",
+      noindex: true,
+    },
+    {
+      path: "/admin",
+      title: "Admin | DREBUILDS",
+      description: "Admin dashboard for DREBUILDS.",
+      intro: "Admin dashboard.",
+      h1: "Admin",
+      noindex: true,
+    },
+    {
+      path: "/vault",
+      title: "Vault | DREBUILDS",
+      description: "Admin vault for DREBUILDS.",
+      intro: "Admin vault.",
+      h1: "Vault",
+      noindex: true,
+    },
     ...seoPages.map((page) => ({
       ...page,
       h1: page.title,
     })),
+    ...industryPages.map((page) => ({
+      ...page,
+      h1: page.title,
+    })),
+    ...blogPosts,
   ];
 }
 
@@ -70,6 +178,12 @@ export function applyRouteToHtml(html, route) {
   const h1 = escapeHtml(route.h1 || route.title);
   const intro = escapeHtml(route.intro);
   let next = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${title}</title>`);
+  if (route.noindex) {
+    next = next.replace(
+      "<head>",
+      '<head>\n    <meta name="robots" content="noindex, nofollow" />',
+    );
+  }
   next = next.replace(
     /(<link rel="canonical" href=")[^"]*(")/i,
     `$1${canonical}$2`,
@@ -116,8 +230,18 @@ export function notFoundHtml(html) {
   );
 }
 
-export function writePrerenderedRoutes({ distDir, seoSource, indexHtml }) {
-  const routes = publicRoutes(parseSeoPages(seoSource));
+export function writePrerenderedRoutes({
+  distDir,
+  seoSource,
+  industrySource = "",
+  blogPosts = [],
+  indexHtml,
+}) {
+  const routes = publicRoutes(
+    parseSeoPages(seoSource),
+    industrySource ? parseIndustryPages(industrySource) : [],
+    blogPosts,
+  );
   const written = [];
   for (const route of routes) {
     const html = applyRouteToHtml(indexHtml, route);
@@ -143,6 +267,19 @@ if (isMain()) {
   const distDir = path.join(root, "dist");
   const indexHtml = readFileSync(path.join(distDir, "index.html"), "utf8");
   const seoSource = readFileSync(path.join(root, "src/data/seoPages.ts"), "utf8");
-  const written = writePrerenderedRoutes({ distDir, seoSource, indexHtml });
+  const industrySource = readFileSync(path.join(root, "src/data/industryPages.ts"), "utf8");
+  const blogDir = path.join(root, "src/content/blog");
+  const blogPosts = parseBlogPosts(
+    blogDir,
+    (file) => readFileSync(file, "utf8"),
+    (dir) => readdirSync(dir),
+  );
+  const written = writePrerenderedRoutes({
+    distDir,
+    seoSource,
+    industrySource,
+    blogPosts,
+    indexHtml,
+  });
   console.log(`prerendered ${written.length} routes`);
 }

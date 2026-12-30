@@ -70,8 +70,7 @@ export const AuditHero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: "spring", ...springConfig, delay: 0.45 }}
           >
-            We&apos;ll analyze your Arkansas business operations and show you exactly where AI can{" "}
-            <span className="text-primary font-mono">save you 10&ndash;20 hours per week.</span>
+            Dre will look at the repetitive work in your business and recommend the first workflow worth automating.
           </motion.p>
 
           {/* CTA */}
@@ -97,7 +96,7 @@ export const AuditHero = () => {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.7 }}
           >
-            <span className="text-primary/60">$</span> 3-step form &middot; no credit card &middot; personalized reply within 48 hours
+            <span className="text-primary/60">$</span> 3-step form &middot; no credit card &middot; Dre follows up using the contact method you pick
           </motion.p>
         </motion.div>
 

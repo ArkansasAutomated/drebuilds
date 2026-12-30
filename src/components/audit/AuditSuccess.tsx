@@ -71,9 +71,9 @@ export const AuditSuccess = ({ onReset }: AuditSuccessProps) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: "spring", ...springConfig, delay: 0.45 }}
           >
-            We&apos;ll send your personalized{" "}
-            <span className="text-primary glow-amber">AI Automation Audit</span>{" "}
-            within <span className="text-success">48 hours.</span>
+            Your{" "}
+            <span className="text-primary glow-amber">audit request</span>{" "}
+            is in.
           </motion.h1>
 
           <motion.p
@@ -82,8 +82,7 @@ export const AuditSuccess = ({ onReset }: AuditSuccessProps) => {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
           >
-            Check your inbox for next steps. Want to skip the wait and talk
-            through your operations live? Book a call below.
+            Dre will follow up using the contact method you picked. You can also call 479-221-0524.
           </motion.p>
 
           {/* Book a call CTA */}
@@ -94,14 +93,14 @@ export const AuditSuccess = ({ onReset }: AuditSuccessProps) => {
             transition={{ type: "spring", ...springConfig, delay: 0.75 }}
           >
             <TextSwapButton
-              defaultText="Book a Call Now"
-              hoverText="cal.com/drebuilds"
+              defaultText="Call 479-221-0524"
+              hoverText="dial dre()"
               variant="primary"
               size="lg"
               icon={<Calendar size={18} />}
-              onClick={() =>
-                window.open("https://cal.com/drebuilds", "_blank", "noopener,noreferrer")
-              }
+              onClick={() => {
+                window.location.href = "tel:+14792210524";
+              }}
             />
             <TextSwapButton
               defaultText="Submit Another"

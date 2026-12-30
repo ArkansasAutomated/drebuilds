@@ -8,7 +8,7 @@ const BlogIndex = () => {
     <div className="min-h-screen bg-background">
       <main className="max-w-3xl mx-auto px-6 py-16">
         <p className="text-sm uppercase tracking-widest text-muted-foreground mb-2">
-          Dre Builds — Field Notes
+          Dre Builds Field Notes
         </p>
         <h1 className="text-4xl font-bold mb-4">Blog</h1>
         <p className="text-muted-foreground mb-10">
