@@ -428,60 +428,52 @@ Deno.serve(async (req) => {
 });
 
 async function notifyLeadAlert(lead: Record<string, unknown>) {
-  const apiKey = Deno.env.get("RESEND_API_KEY");
-  if (!apiKey) {
-    console.error("lead alert skipped: RESEND_API_KEY is not set");
-    return;
-  }
+  const url = Deno.env.get("LEAD_WEBHOOK_URL");
+  if (!url) return;
 
-  const name = String(lead.full_name || "").trim();
-  const business = String(lead.business_name || "").trim();
-  const who = [name, business].filter(Boolean).join(" / ") || "unknown";
-  const submitted = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Chicago",
-    dateStyle: "medium",
-    timeStyle: "long",
-  }).format(new Date(String(lead.created_at || Date.now())));
+  const fullName = String(lead.full_name || "").trim();
+  const email = String(lead.email || "").trim().toLowerCase();
+  const phoneDigits = String(lead.phone || "").replace(/\D/g, "");
+  if (!fullName || (!email && !phoneDigits)) return;
 
-  const text = [
-    "A new drebuilds lead was saved.",
-    "",
-    `Submitted: ${submitted} (America/Chicago)`,
-    `Lead id: ${lead.id ?? "(none)"}`,
-    `Full name: ${lead.full_name ?? "(none)"}`,
-    `Business name: ${lead.business_name ?? "(none)"}`,
-    `Email: ${lead.email ?? "(none)"}`,
-    `Phone: ${lead.phone ?? "(none)"}`,
-    `Preferred contact: ${lead.preferred_contact_method ?? "(none)"}`,
-    `Industry: ${lead.industry ?? "(none)"}`,
-    `Team size: ${lead.team_size ?? "(none)"}`,
-    `Current tools: ${Array.isArray(lead.current_tools) ? lead.current_tools.join(", ") : "(none)"}`,
-    `Biggest bottleneck: ${lead.biggest_bottleneck ?? "(none)"}`,
-    `Source: ${lead.source ?? "(none)"}`,
-    `Source URL: ${lead.source_url ?? "(none)"}`,
-    `UTM params: ${lead.utm_params ? JSON.stringify(lead.utm_params) : "(none)"}`,
-    `Referrer: ${lead.referrer ?? "(none)"}`,
-    `User agent: ${lead.user_agent ?? "(none)"}`,
-    "",
-    "Admin: https://www.drebuilds.online/admin",
-  ].join("\n");
-
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
+  const payload = {
+    event: "lead_received",
+    receivedAt: new Date().toISOString(),
+    source: "drebuilds.online/audit",
+    lead: {
+      fullName,
+      email,
+      phone: phoneDigits,
+      phoneDigits,
+      business: String(lead.business_name || "").trim(),
+      notes: [
+        lead.industry && `Industry: ${lead.industry}`,
+        lead.team_size && `Team size: ${lead.team_size}`,
+        Array.isArray(lead.current_tools) && lead.current_tools.length
+          ? `Tools: ${lead.current_tools.join(", ")}`
+          : null,
+        lead.biggest_bottleneck && `Bottleneck: ${lead.biggest_bottleneck}`,
+        lead.preferred_contact_method && `Preferred contact: ${lead.preferred_contact_method}`,
+      ].filter(Boolean).join(". "),
+      ...lead,
+      email,
+      phone: phoneDigits,
     },
-    body: JSON.stringify({
-      from: Deno.env.get("LEAD_ALERT_FROM") || "Dre Builds <beth.t@example.com>",
-      to: ["andrebrassfield@gmail.com"],
-      subject: `New drebuilds lead: ${who}`,
-      text,
-    }),
-  });
+  };
 
-  if (!response.ok) {
-    const detail = await response.text();
-    throw new Error(`Resend rejected the alert (${response.status}): ${detail.slice(0, 300)}`);
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) {
+      console.error(JSON.stringify({ event: "webhook_rejected", status: response.status }));
+    }
+  } catch (error) {
+    console.error(JSON.stringify({
+      event: "webhook_failed",
+      message: error instanceof Error ? error.message : "unknown",
+    }));
   }
 }

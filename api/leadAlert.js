@@ -1,87 +1,102 @@
-const ALERT_TO = "andrebrassfield@gmail.com";
-const ADMIN_URL = "https://www.drebuilds.online/admin";
+const MAX_BODY_BYTES = 8000;
 
-export function formatChicagoTimestamp(value) {
-  const date = value ? new Date(value) : new Date();
-  const safe = Number.isNaN(date.getTime()) ? new Date() : date;
-  return new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Chicago",
-    dateStyle: "medium",
-    timeStyle: "long",
-  }).format(safe);
+export function digitsOnly(value) {
+  return String(value || "").replace(/\D/g, "");
 }
 
-function line(label, value) {
-  if (value === null || value === undefined || value === "") return `${label}: (none)`;
-  if (Array.isArray(value)) return `${label}: ${value.length ? value.join(", ") : "(none)"}`;
-  if (typeof value === "object") return `${label}: ${JSON.stringify(value)}`;
-  return `${label}: ${value}`;
+export function normalizeEmail(value) {
+  return String(value || "").trim().toLowerCase();
 }
 
-export function buildLeadAlert(lead) {
-  const name = String(lead.full_name || "").trim();
-  const business = String(lead.business_name || "").trim();
-  const who = [name, business].filter(Boolean).join(" / ") || "unknown";
-  const submittedAt = formatChicagoTimestamp(lead.created_at);
+export async function forwardWebhook(url, payload) {
+  if (!url) return;
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) {
+      console.error(JSON.stringify({ event: "webhook_rejected", status: response.status }));
+    }
+  } catch (error) {
+    console.error(JSON.stringify({
+      event: "webhook_failed",
+      message: error instanceof Error ? error.message : "unknown",
+    }));
+  }
+}
 
-  const text = [
-    "A new drebuilds lead was saved.",
-    "",
-    line("Submitted", `${submittedAt} (America/Chicago)`),
-    line("Lead id", lead.id),
-    line("Full name", lead.full_name),
-    line("Business name", lead.business_name),
-    line("Email", lead.email),
-    line("Phone", lead.phone),
-    line("Preferred contact", lead.preferred_contact_method),
-    line("Industry", lead.industry),
-    line("Team size", lead.team_size),
-    line("Current tools", lead.current_tools),
-    line("Biggest bottleneck", lead.biggest_bottleneck),
-    line("Source", lead.source),
-    line("Source URL", lead.source_url),
-    line("UTM params", lead.utm_params),
-    line("Referrer", lead.referrer),
-    line("User agent", lead.user_agent),
-    "",
-    `Admin: ${ADMIN_URL}`,
-  ].join("\n");
+export function bodyTooLarge(body) {
+  try {
+    return JSON.stringify(body ?? {}).length > MAX_BODY_BYTES;
+  } catch {
+    return true;
+  }
+}
+
+export function honeypotFilled(body) {
+  const trap = body && typeof body === "object" ? body.company_website : "";
+  return String(trap || "").trim().length > 0;
+}
+
+export function canForwardLead(lead) {
+  const fullName = String(lead?.fullName || "").trim();
+  const email = normalizeEmail(lead?.email);
+  const phone = digitsOnly(lead?.phone);
+  if (!fullName) return false;
+  if (!email && !phone) return false;
+  return true;
+}
+
+function summarizeNotes(fields) {
+  const parts = [
+    fields.industry && `Industry: ${fields.industry}`,
+    fields.team_size && `Team size: ${fields.team_size}`,
+    Array.isArray(fields.current_tools) && fields.current_tools.length
+      ? `Tools: ${fields.current_tools.join(", ")}`
+      : null,
+    fields.biggest_bottleneck && `Bottleneck: ${fields.biggest_bottleneck}`,
+    fields.preferred_contact_method && `Preferred contact: ${fields.preferred_contact_method}`,
+    fields.source && `Source: ${fields.source}`,
+    fields.source_url && `Source URL: ${fields.source_url}`,
+    fields.referrer && `Referrer: ${fields.referrer}`,
+  ].filter(Boolean);
+  return parts.join(". ");
+}
+
+export function buildLeadPayload(body) {
+  const fullName = String(body.full_name || body.fullName || "").trim();
+  const email = normalizeEmail(body.email);
+  const phoneDigits = digitsOnly(body.phone);
+  const business = String(body.business_name || body.business || "").trim();
+
+  const lead = {
+    fullName,
+    email,
+    phone: phoneDigits,
+    phoneDigits,
+    business,
+    notes: summarizeNotes(body),
+    business_name: body.business_name || business,
+    industry: body.industry || "",
+    team_size: body.team_size || "",
+    current_tools: Array.isArray(body.current_tools) ? body.current_tools : [],
+    biggest_bottleneck: body.biggest_bottleneck || "",
+    preferred_contact_method: body.preferred_contact_method || "",
+    source: body.source || null,
+    source_url: body.source_url || null,
+    utm_params: body.utm_params || null,
+    referrer: body.referrer || null,
+    user_agent: body.user_agent || null,
+    created_at: body.created_at || null,
+    id: body.id || null,
+  };
 
   return {
-    to: ALERT_TO,
-    subject: `New drebuilds lead: ${who}`,
-    text,
+    event: "lead_received",
+    receivedAt: new Date().toISOString(),
+    source: "drebuilds.online/audit",
+    lead,
   };
-}
-
-export async function sendLeadAlert(lead, env = process.env) {
-  const apiKey = env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error("lead alert skipped: RESEND_API_KEY is not set");
-    return { ok: false, skipped: true };
-  }
-
-  const message = buildLeadAlert(lead);
-  const from = env.LEAD_ALERT_FROM || "Dre Builds <beth.t@example.com>";
-
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from,
-      to: [message.to],
-      subject: message.subject,
-      text: message.text,
-    }),
-  });
-
-  if (!response.ok) {
-    const detail = await response.text();
-    throw new Error(`Resend rejected the alert (${response.status}): ${detail.slice(0, 300)}`);
-  }
-
-  return { ok: true };
 }

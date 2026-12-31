@@ -49,6 +49,7 @@ interface FormState {
   email: string;
   phone: string;
   preferred_contact_method: string;
+  company_website: string;
 }
 
 const EMPTY_FORM: FormState = {
@@ -61,6 +62,7 @@ const EMPTY_FORM: FormState = {
   email: "",
   phone: "",
   preferred_contact_method: "",
+  company_website: "",
 };
 
 export const AuditForm = ({ onSubmit, status, errorMessage }: AuditFormProps) => {
@@ -164,6 +166,7 @@ export const AuditForm = ({ onSubmit, status, errorMessage }: AuditFormProps) =>
       phone: data.phone.trim(),
       preferred_contact_method:
         data.preferred_contact_method as AuditLeadInput["preferred_contact_method"],
+      company_website: data.company_website,
     });
   };
 
@@ -229,6 +232,16 @@ export const AuditForm = ({ onSubmit, status, errorMessage }: AuditFormProps) =>
 
       {/* Steps */}
       <form onSubmit={handleSubmit} noValidate>
+        <input
+          type="text"
+          name="company_website"
+          value={data.company_website}
+          onChange={(e) => update("company_website", e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="absolute left-[-10000px] h-px w-px overflow-hidden"
+        />
         <AnimatePresence mode="wait">
           {step === 1 && (
             <StepFrame key="step-1">

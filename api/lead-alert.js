@@ -1,4 +1,10 @@
-import { sendLeadAlert } from "./leadAlert.js";
+import {
+  bodyTooLarge,
+  buildLeadPayload,
+  canForwardLead,
+  forwardWebhook,
+  honeypotFilled,
+} from "./leadAlert.js";
 
 const ALLOWED_ORIGINS = new Set([
   "https://www.drebuilds.online",
@@ -19,32 +25,6 @@ function corsHeaders(origin) {
   };
 }
 
-function readLead(body) {
-  if (!body || typeof body !== "object") return null;
-  const fullName = String(body.full_name || "").trim();
-  const business = String(body.business_name || "").trim();
-  const email = String(body.email || "").trim();
-  if (!fullName || !business || !email) return null;
-  return {
-    id: body.id || null,
-    full_name: fullName.slice(0, 200),
-    business_name: business.slice(0, 200),
-    email: email.slice(0, 255),
-    phone: String(body.phone || "").slice(0, 30),
-    preferred_contact_method: String(body.preferred_contact_method || "").slice(0, 40),
-    industry: String(body.industry || "").slice(0, 100),
-    team_size: String(body.team_size || "").slice(0, 40),
-    current_tools: Array.isArray(body.current_tools) ? body.current_tools.slice(0, 20) : [],
-    biggest_bottleneck: String(body.biggest_bottleneck || "").slice(0, 100),
-    source: body.source || null,
-    source_url: body.source_url || null,
-    utm_params: body.utm_params || null,
-    referrer: body.referrer || null,
-    user_agent: body.user_agent || null,
-    created_at: body.created_at || new Date().toISOString(),
-  };
-}
-
 export default async function handler(req, res) {
   const origin = req.headers.origin;
   const headers = corsHeaders(origin);
@@ -60,17 +40,23 @@ export default async function handler(req, res) {
     return;
   }
 
-  const lead = readLead(req.body);
-  if (!lead) {
-    res.status(400).json({ ok: false, error: "invalid_lead" });
-    return;
+  // Always succeed for the browser. The lead is already saved.
+  try {
+    if (bodyTooLarge(req.body) || honeypotFilled(req.body)) {
+      res.status(200).json({ ok: true });
+      return;
+    }
+
+    const payload = buildLeadPayload(req.body || {});
+    if (canForwardLead(payload.lead)) {
+      await forwardWebhook(process.env.LEAD_WEBHOOK_URL, payload);
+    }
+  } catch (error) {
+    console.error(JSON.stringify({
+      event: "webhook_failed",
+      message: error instanceof Error ? error.message : "unknown",
+    }));
   }
 
-  try {
-    const result = await sendLeadAlert(lead);
-    res.status(200).json({ ok: true, sent: Boolean(result.ok), skipped: Boolean(result.skipped) });
-  } catch (error) {
-    console.error("lead alert failed:", error);
-    res.status(200).json({ ok: true, sent: false });
-  }
+  res.status(200).json({ ok: true });
 }

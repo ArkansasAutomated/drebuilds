@@ -15,6 +15,7 @@ export type LeadAlertPayload = {
   referrer?: string | null;
   user_agent?: string | null;
   created_at?: string;
+  company_website?: string;
 };
 
 export async function notifyLeadAlert(payload: LeadAlertPayload): Promise<void> {
@@ -24,6 +25,7 @@ export async function notifyLeadAlert(payload: LeadAlertPayload): Promise<void> 
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...payload,
+        company_website: payload.company_website || "",
         created_at: payload.created_at || new Date().toISOString(),
       }),
     });

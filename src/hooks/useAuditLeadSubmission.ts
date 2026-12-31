@@ -84,6 +84,7 @@ export const auditLeadSchema = z.object({
   preferred_contact_method: z.enum(CONTACT_METHOD_OPTIONS, {
     errorMap: () => ({ message: "Pick a contact method" }),
   }),
+  company_website: z.string().max(200).optional(),
 });
 
 export type AuditLeadInput = z.input<typeof auditLeadSchema>;
@@ -158,9 +159,10 @@ export const useAuditLeadSubmission = () => {
         throw error;
       }
 
-      // Insert already succeeded. Email is best-effort and must not fail the form.
+      // Insert already succeeded. The CRM webhook is best-effort and must not fail the form.
       void notifyLeadAlert({
         ...insertPayload,
+        company_website: data.company_website || "",
         created_at: new Date().toISOString(),
       });
 
