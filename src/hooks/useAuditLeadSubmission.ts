@@ -2,6 +2,7 @@ import { useState } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { attributionToRowPayload, getAttribution } from "@/lib/attribution";
+import { notifyLeadAlert } from "@/lib/leadAlert";
 
 export const INDUSTRY_OPTIONS = [
   "Retail",
@@ -156,6 +157,12 @@ export const useAuditLeadSubmission = () => {
         }
         throw error;
       }
+
+      // Insert already succeeded. Email is best-effort and must not fail the form.
+      void notifyLeadAlert({
+        ...insertPayload,
+        created_at: new Date().toISOString(),
+      });
 
       setStatus("success");
       return { status: "success" };

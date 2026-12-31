@@ -292,6 +292,21 @@ Deno.serve(async (req) => {
         );
       }
 
+      try {
+        await notifyLeadAlert({
+          id: inserted.id,
+          ...v.data,
+          source: attribution.source || "audit_page",
+          source_url: attribution.source_url,
+          utm_params: utmParams,
+          user_agent: attribution.user_agent,
+          referrer: attribution.referrer || null,
+          created_at: new Date().toISOString(),
+        });
+      } catch (alertErr) {
+        console.error("lead alert failed:", alertErr);
+      }
+
       // Bump the rollup via SECURITY DEFINER RPC.
       const { data: sourceId } = await supabase.rpc("capture_lead_source", {
         p_source: attribution.source,
@@ -411,3 +426,62 @@ Deno.serve(async (req) => {
     );
   }
 });
+
+async function notifyLeadAlert(lead: Record<string, unknown>) {
+  const apiKey = Deno.env.get("RESEND_API_KEY");
+  if (!apiKey) {
+    console.error("lead alert skipped: RESEND_API_KEY is not set");
+    return;
+  }
+
+  const name = String(lead.full_name || "").trim();
+  const business = String(lead.business_name || "").trim();
+  const who = [name, business].filter(Boolean).join(" / ") || "unknown";
+  const submitted = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Chicago",
+    dateStyle: "medium",
+    timeStyle: "long",
+  }).format(new Date(String(lead.created_at || Date.now())));
+
+  const text = [
+    "A new drebuilds lead was saved.",
+    "",
+    `Submitted: ${submitted} (America/Chicago)`,
+    `Lead id: ${lead.id ?? "(none)"}`,
+    `Full name: ${lead.full_name ?? "(none)"}`,
+    `Business name: ${lead.business_name ?? "(none)"}`,
+    `Email: ${lead.email ?? "(none)"}`,
+    `Phone: ${lead.phone ?? "(none)"}`,
+    `Preferred contact: ${lead.preferred_contact_method ?? "(none)"}`,
+    `Industry: ${lead.industry ?? "(none)"}`,
+    `Team size: ${lead.team_size ?? "(none)"}`,
+    `Current tools: ${Array.isArray(lead.current_tools) ? lead.current_tools.join(", ") : "(none)"}`,
+    `Biggest bottleneck: ${lead.biggest_bottleneck ?? "(none)"}`,
+    `Source: ${lead.source ?? "(none)"}`,
+    `Source URL: ${lead.source_url ?? "(none)"}`,
+    `UTM params: ${lead.utm_params ? JSON.stringify(lead.utm_params) : "(none)"}`,
+    `Referrer: ${lead.referrer ?? "(none)"}`,
+    `User agent: ${lead.user_agent ?? "(none)"}`,
+    "",
+    "Admin: https://www.drebuilds.online/admin",
+  ].join("\n");
+
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: Deno.env.get("LEAD_ALERT_FROM") || "Dre Builds <beth.t@example.com>",
+      to: ["andrebrassfield@gmail.com"],
+      subject: `New drebuilds lead: ${who}`,
+      text,
+    }),
+  });
+
+  if (!response.ok) {
+    const detail = await response.text();
+    throw new Error(`Resend rejected the alert (${response.status}): ${detail.slice(0, 300)}`);
+  }
+}
