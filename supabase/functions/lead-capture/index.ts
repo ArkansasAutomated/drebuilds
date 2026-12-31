@@ -42,9 +42,70 @@ Deno.serve(async (request) => {
       utm_campaign: body.utm_campaign ? String(body.utm_campaign).slice(0, 200) : null,
     });
     if (error) throw error;
+    try {
+      await notifyLeadAlert({
+        business_name: body.business_name,
+        industry: body.industry,
+        team_size: body.team_size,
+        current_tools: body.current_tools,
+        biggest_bottleneck: body.bottleneck,
+        full_name: body.full_name,
+        email: body.email,
+        phone: body.phone,
+        preferred_contact_method: body.preferred_contact || "email",
+        source: body.source || "cross_site",
+        created_at: new Date().toISOString(),
+      });
+    } catch (alertError) {
+      console.error("lead alert failed:", alertError);
+    }
     return new Response(JSON.stringify({ ok: true }), { status: 201, headers: { ...cors(origin), "Content-Type": "application/json" } });
   } catch (error) {
     console.error(error);
     return new Response(JSON.stringify({ error: "Unable to capture lead" }), { status: 500, headers: { ...cors(origin), "Content-Type": "application/json" } });
   }
 });
+
+async function notifyLeadAlert(lead: Record<string, unknown>) {
+  const url = Deno.env.get("LEAD_WEBHOOK_URL");
+  if (!url) return;
+  const fullName = String(lead.full_name || "").trim();
+  const email = String(lead.email || "").trim().toLowerCase();
+  const phoneDigits = String(lead.phone || "").replace(/\D/g, "");
+  if (!fullName || (!email && !phoneDigits)) return;
+  const payload = {
+    event: "lead_received",
+    receivedAt: new Date().toISOString(),
+    source: "drebuilds.online/audit",
+    lead: {
+      fullName,
+      email,
+      phone: phoneDigits,
+      phoneDigits,
+      business: String(lead.business_name || "").trim(),
+      notes: [
+        lead.industry && `Industry: ${lead.industry}`,
+        lead.team_size && `Team size: ${lead.team_size}`,
+        lead.biggest_bottleneck && `Bottleneck: ${lead.biggest_bottleneck}`,
+      ].filter(Boolean).join(". "),
+      ...lead,
+      email,
+      phone: phoneDigits,
+    },
+  };
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) {
+      console.error(JSON.stringify({ event: "webhook_rejected", status: response.status }));
+    }
+  } catch (error) {
+    console.error(JSON.stringify({
+      event: "webhook_failed",
+      message: error instanceof Error ? error.message : "unknown",
+    }));
+  }
+}

@@ -292,6 +292,21 @@ Deno.serve(async (req) => {
         );
       }
 
+      try {
+        await notifyLeadAlert({
+          id: inserted.id,
+          ...v.data,
+          source: attribution.source || "audit_page",
+          source_url: attribution.source_url,
+          utm_params: utmParams,
+          user_agent: attribution.user_agent,
+          referrer: attribution.referrer || null,
+          created_at: new Date().toISOString(),
+        });
+      } catch (alertErr) {
+        console.error("lead alert failed:", alertErr);
+      }
+
       // Bump the rollup via SECURITY DEFINER RPC.
       const { data: sourceId } = await supabase.rpc("capture_lead_source", {
         p_source: attribution.source,
@@ -411,3 +426,54 @@ Deno.serve(async (req) => {
     );
   }
 });
+
+async function notifyLeadAlert(lead: Record<string, unknown>) {
+  const url = Deno.env.get("LEAD_WEBHOOK_URL");
+  if (!url) return;
+
+  const fullName = String(lead.full_name || "").trim();
+  const email = String(lead.email || "").trim().toLowerCase();
+  const phoneDigits = String(lead.phone || "").replace(/\D/g, "");
+  if (!fullName || (!email && !phoneDigits)) return;
+
+  const payload = {
+    event: "lead_received",
+    receivedAt: new Date().toISOString(),
+    source: "drebuilds.online/audit",
+    lead: {
+      fullName,
+      email,
+      phone: phoneDigits,
+      phoneDigits,
+      business: String(lead.business_name || "").trim(),
+      notes: [
+        lead.industry && `Industry: ${lead.industry}`,
+        lead.team_size && `Team size: ${lead.team_size}`,
+        Array.isArray(lead.current_tools) && lead.current_tools.length
+          ? `Tools: ${lead.current_tools.join(", ")}`
+          : null,
+        lead.biggest_bottleneck && `Bottleneck: ${lead.biggest_bottleneck}`,
+        lead.preferred_contact_method && `Preferred contact: ${lead.preferred_contact_method}`,
+      ].filter(Boolean).join(". "),
+      ...lead,
+      email,
+      phone: phoneDigits,
+    },
+  };
+
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) {
+      console.error(JSON.stringify({ event: "webhook_rejected", status: response.status }));
+    }
+  } catch (error) {
+    console.error(JSON.stringify({
+      event: "webhook_failed",
+      message: error instanceof Error ? error.message : "unknown",
+    }));
+  }
+}
