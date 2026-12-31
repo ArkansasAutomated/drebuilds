@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CornerAccent } from "@/components/decorative/CornerAccent";
 import { BlinkingCursor } from "@/components/ui/BlinkingCursor";
@@ -67,6 +67,23 @@ export const AuditForm = ({ onSubmit, status, errorMessage }: AuditFormProps) =>
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [data, setData] = useState<FormState>(EMPTY_FORM);
   const [fieldError, setFieldError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const industry = params.get("industry");
+    const bottleneck = params.get("bottleneck");
+    setData((prev) => ({
+      ...prev,
+      industry:
+        industry && (INDUSTRY_OPTIONS as readonly string[]).includes(industry)
+          ? industry
+          : prev.industry,
+      biggest_bottleneck:
+        bottleneck && (BOTTLENECK_OPTIONS as readonly string[]).includes(bottleneck)
+          ? bottleneck
+          : prev.biggest_bottleneck,
+    }));
+  }, []);
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setData((prev) => ({ ...prev, [key]: value }));

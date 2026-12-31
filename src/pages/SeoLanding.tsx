@@ -1,6 +1,8 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowRight, CheckCircle2, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { FooterSection } from "@/components/sections/FooterSection";
+import { SiteNav } from "@/components/layout/SiteNav";
+import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
 import { locationPages, servicePages } from "@/data/seoPages";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
@@ -48,16 +50,8 @@ function SeoLandingContent({ type, page, pages }: SeoLandingProps & { page: (typ
   const related = pages.filter((item) => item.slug !== page.slug).slice(0, 4);
 
   return (
-    <main className="min-h-screen bg-background">
-      <nav className="border-b border-border">
-        <div className="container mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <Link to="/" className="font-mono font-bold tracking-wider">DRE<span className="text-primary">BUILDS</span></Link>
-          <div className="flex items-center gap-4">
-            <a href="tel:+14792210524" className="hidden text-sm text-muted-foreground hover:text-primary sm:inline">479-221-0524</a>
-            <Link to="/audit" className="bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Free audit</Link>
-          </div>
-        </div>
-      </nav>
+    <main className="min-h-screen bg-background pb-24 md:pb-0">
+      <SiteNav />
 
       <header className="relative overflow-hidden border-b border-border py-20 md:py-28">
         <div className="absolute inset-0 bg-grid opacity-50" />
@@ -154,6 +148,7 @@ function SeoLandingContent({ type, page, pages }: SeoLandingProps & { page: (typ
       </section>
 
       <FooterSection />
+      <MobileCtaBar />
     </main>
   );
 }

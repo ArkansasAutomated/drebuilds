@@ -15,6 +15,11 @@ import NotFound from "./pages/NotFound";
 import SeoLanding from "./pages/SeoLanding";
 import BlogIndex from "./pages/BlogIndex";
 import BlogPost from "./pages/BlogPost";
+import About from "./pages/About";
+import Partnership from "./pages/Partnership";
+import Quiz from "./pages/Quiz";
+import IndustryLanding from "./pages/IndustryLanding";
+import Products from "./pages/Products";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -53,10 +58,15 @@ const App = () => {
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/audit" element={<Audit />} />
+            <Route path="/quiz" element={<Quiz />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/partnership" element={<Partnership />} />
+            <Route path="/products" element={<Products />} />
             <Route path="/blog" element={<BlogIndex />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/arkansas/:slug" element={<SeoLanding type="location" />} />
             <Route path="/services/:slug" element={<SeoLanding type="service" />} />
+            <Route path="/industries/:slug" element={<IndustryLanding />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/vault" element={<Vault />} />
             <Route path="/admin" element={<Admin />} />

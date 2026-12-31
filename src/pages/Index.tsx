@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ConversionSections } from "@/components/sections/ConversionSections";
-import { StorefrontSection } from "@/components/sections/StorefrontSection";
 import { NewsletterSection } from "@/components/sections/NewsletterSection";
 import { FooterSection } from "@/components/sections/FooterSection";
-import { MobileCommandCenter } from "@/components/navigation/MobileCommandCenter";
 import { ScrollReactiveGrid } from "@/components/effects/ScrollReactiveGrid";
 import { ExitIntentOverlay } from "@/components/effects/ExitIntentOverlay";
+import { SiteNav } from "@/components/layout/SiteNav";
+import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
 import { useExitIntent } from "@/hooks/useExitIntent";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
@@ -20,7 +20,8 @@ const Index = () => {
 
   usePageMeta({
     title: "AI Automation for Arkansas Businesses | DREBUILDS",
-    description: "DREBUILDS designs AI agents and workflow automation for Arkansas businesses. Automate lead follow-up, documents, reporting, scheduling, and operations. Start with a free audit.",
+    description:
+      "Dre Brassfield sets up custom AI agents, AI integrations, and Grok Bot for local businesses in Fort Smith and across Arkansas. Start with a free audit or the workflow quiz.",
     canonical: "https://www.drebuilds.online/",
     schema: {
       "@context": "https://schema.org",
@@ -30,35 +31,42 @@ const Index = () => {
       telephone: "+1-479-221-0524",
       email: "andrebrassfield@gmail.com",
       areaServed: "Arkansas",
-      serviceType: ["AI automation", "Workflow automation", "AI consulting", "Custom AI agents"],
+      founder: "Andre Brassfield",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Fort Smith",
+        addressRegion: "AR",
+        addressCountry: "US",
+      },
+      serviceType: [
+        "Custom AI agents",
+        "AI integrations",
+        "Grok Bot setup",
+        "Monthly AI partnership",
+      ],
     },
   });
-
-  const handleDisconnect = () => {
-    setShowExitIntent(false);
-  };
 
   return (
     <>
       <ScrollReactiveGrid className="min-h-screen">
-        <main className="relative min-h-screen bg-background">
+        <main className="relative min-h-screen bg-background pb-24 md:pb-0">
+          <SiteNav />
           <HeroSection />
           <ConversionSections />
-          <StorefrontSection />
           <section id="newsletter"><NewsletterSection /></section>
           <FooterSection />
-          <MobileCommandCenter />
+          <MobileCtaBar />
         </main>
       </ScrollReactiveGrid>
 
-      {/* Exit Intent Overlay - rendered outside scroll container */}
       <ExitIntentOverlay
         isOpen={showExitIntent}
         onAccept={() => {
           setShowExitIntent(false);
-          window.location.assign("/audit");
+          window.location.assign("/quiz");
         }}
-        onDismiss={handleDisconnect}
+        onDismiss={() => setShowExitIntent(false)}
       />
     </>
   );

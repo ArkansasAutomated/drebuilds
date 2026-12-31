@@ -27,7 +27,7 @@ export const locationPages: SeoPage[] = [
     ],
     localInsight: "Fort Smith businesses often operate across the Arkansas–Oklahoma region. We design workflows that can handle multiple service territories, branches, and approval chains without creating another disconnected system.",
     faq: [
-      { question: "What can a Fort Smith business automate first?", answer: "Start with a high-volume process that is repetitive, rules-based, and easy to measure—lead follow-up, document entry, scheduling updates, or recurring reports are common first projects." },
+      { question: "What can a Fort Smith business automate first?", answer: "Start with a high-volume process that is repetitive, rules-based, and easy to measure. Lead follow-up, document entry, scheduling updates, or recurring reports are common first projects." },
       { question: "Do you work with existing business software?", answer: "Yes. The goal is usually to connect and improve the systems you already use, including CRMs, spreadsheets, email, calendars, forms, accounting tools, and industry platforms." },
     ],
   },
@@ -37,7 +37,7 @@ export const locationPages: SeoPage[] = [
     eyebrow: "Little Rock · Central Arkansas",
     title: "AI Automation for Little Rock Organizations",
     description: "AI automation and business process consulting for Little Rock service firms, healthcare teams, financial operations, and public-sector vendors.",
-    intro: "DREBUILDS builds accountable automation for Little Rock organizations where speed matters but oversight cannot disappear. Every workflow starts with the business rule, the data involved, and the human decision points—not a generic chatbot.",
+    intro: "DREBUILDS builds accountable automation for Little Rock organizations where speed matters but oversight cannot disappear. Every workflow starts with the business rule, the data involved, and the human decision points. The starting point is the operating rule, not a generic chatbot.",
     sectors: ["Professional services", "Healthcare operations", "Financial services", "Government contractors"],
     workflows: [
       { title: "Client intake and routing", description: "Collect complete information, identify urgency, and route each request to the right team or location." },
@@ -101,7 +101,7 @@ export const locationPages: SeoPage[] = [
       { title: "Scheduling coordination", description: "Connect intake, availability, confirmations, reminders, and rescheduling." },
       { title: "Job completion follow-up", description: "Trigger review requests, maintenance reminders, invoice follow-up, and customer check-ins." },
     ],
-    localInsight: "Rogers combines fast residential growth with regional retail and service demand. The biggest automation wins often sit between marketing, the front office, and field delivery—exactly where ownership can become unclear.",
+    localInsight: "Rogers combines fast residential growth with regional retail and service demand. The biggest automation wins often sit between marketing, the front office, and field delivery, which is exactly where ownership can become unclear.",
     faq: [
       { question: "Will automation replace our customer service team?", answer: "It should not replace the judgment and relationship work customers value. Good automation handles repetitive collection, routing, reminders, and status updates so people can focus on the conversation." },
       { question: "Can we start with one workflow?", answer: "Yes. A focused first workflow is the preferred approach because it creates a measurable baseline, proves the integration pattern, and reduces implementation risk." },
@@ -132,7 +132,7 @@ export const locationPages: SeoPage[] = [
     eyebrow: "Jonesboro · Northeast Arkansas",
     title: "AI Automation for Jonesboro Businesses",
     description: "Practical AI automation for Jonesboro healthcare operations, manufacturing, agriculture, education, and service businesses.",
-    intro: "DREBUILDS gives Jonesboro teams a practical route from manual processes to controlled automation. We focus on the operational layer—intake, documents, scheduling, handoffs, and reporting—where time and accuracy can be measured.",
+    intro: "DREBUILDS gives Jonesboro teams a practical route from manual processes to controlled automation. We focus on the operational layer of intake, documents, scheduling, handoffs, and reporting, where time and accuracy can be measured.",
     sectors: ["Healthcare operations", "Manufacturing", "Agribusiness", "Education"],
     workflows: [
       { title: "Referral and request intake", description: "Collect complete information, identify missing items, and route each request appropriately." },
@@ -169,21 +169,59 @@ export const locationPages: SeoPage[] = [
 export const servicePages: SeoPage[] = [
   {
     slug: "ai-agents",
-    name: "AI Agents",
-    eyebrow: "Service · Controlled agentic systems",
+    name: "Custom AI Agents",
+    eyebrow: "Service · Custom AI agents",
     title: "Custom AI Agents for Arkansas Businesses",
-    description: "Design and implementation of controlled AI agents for customer service, internal knowledge, operations, and business workflows in Arkansas.",
-    intro: "A business AI agent is software that can interpret a request, use approved tools, and complete defined steps under clear limits. DREBUILDS builds agents around real operating procedures with permissions, logs, and human escalation—not open-ended autonomy.",
+    description: "Dre sets up custom AI agents for local businesses. An agent can take a request, follow your rules, and hand exceptions to a person.",
+    intro: "A custom AI agent is software that can read a request, use the tools you approve, and complete defined steps. Dre builds agents around the way your shop or office already works, with a person still handling exceptions.",
     sectors: ["Customer support", "Internal knowledge", "Operations", "Sales support"],
     workflows: [
       { title: "Knowledge agents", description: "Answer team questions from approved documents and link every response back to its source." },
       { title: "Service agents", description: "Collect customer intent, resolve routine requests, and escalate sensitive or unusual cases." },
       { title: "Operations agents", description: "Review queues, prepare actions, update systems, and ask for approval at defined checkpoints." },
     ],
-    localInsight: "For Arkansas small and midsize businesses, the best agent projects are narrow enough to govern and valuable enough to measure. We begin with one role, one set of tools, and explicit stop conditions.",
+    localInsight: "For Arkansas small and midsize businesses, the best agent projects are narrow enough to govern and useful enough to measure. Dre begins with one role, one set of tools, and a clear point where a person takes over.",
     faq: [
-      { question: "What is an AI agent for business?", answer: "A business AI agent is a controlled software system that interprets information and takes approved actions across tools. Unlike a basic chatbot, it can participate in a workflow, but it should still operate within permissions, validation rules, and escalation paths." },
-      { question: "Are AI agents safe for business data?", answer: "Safety depends on architecture. We minimize exposed data, restrict tool permissions, separate environments, log important actions, and require human approval for higher-risk decisions." },
+      { question: "What is a custom AI agent for a local business?", answer: "It is a helper that can read a request, follow your rules, and take approved actions such as logging a lead, drafting a reply, or routing a task. It should stop and ask a person when the request is unusual or sensitive." },
+      { question: "Are AI agents safe for business data?", answer: "Safety depends on the setup. Dre limits the data the agent can see, restricts which tools it can use, logs important actions, and keeps a person on higher-risk decisions." },
+    ],
+  },
+  {
+    slug: "ai-integrations",
+    name: "AI Integrations",
+    eyebrow: "Service · AI integrations",
+    title: "AI Integrations for Local Businesses",
+    description: "Connect the phone, inbox, calendar, forms, and business software you already use so information moves without retyping.",
+    intro: "An AI integration connects the tools you already pay for. A form can create a task, a missed call can start a follow-up, and a finished job can prompt the next office step. Dre maps the handoff first, then builds the connection.",
+    sectors: ["Home services", "Offices", "Sales follow-up", "Front desk teams"],
+    workflows: [
+      { title: "Lead and call routing", description: "Send new calls and forms to the right person with the details already filled in." },
+      { title: "Calendar and reminder connections", description: "Keep bookings, confirmations, and reschedule requests in one path the office can see." },
+      { title: "Back-office handoffs", description: "Move invoice, intake, or job details from one tool to the next without copying by hand." },
+    ],
+    localInsight: "Most local teams do not need a new platform. They need the current tools to talk to each other, with a person still approving anything unusual.",
+    faq: [
+      { question: "Will we need to replace our software?", answer: "Usually not. The first project often connects the phone, inbox, calendar, forms, and the system you already use to track jobs or customers." },
+      { question: "What if a tool has no obvious integration?", answer: "Dre checks the supported connections first. If a tool cannot connect cleanly, the fallback is a simpler handoff that still leaves a person in control." },
+    ],
+  },
+  {
+    slug: "grok-bot-setup",
+    name: "Grok Bot Setup",
+    eyebrow: "Service · Independent Grok Bot setup",
+    title: "Grok Bot Setup for Local Businesses",
+    description: "Independent Grok Bot setup from Dre Brassfield. He helps a local business get Grok Bot ready for the work they actually do.",
+    intro: "Dre offers Grok Bot setup as an independent service. He helps a local business get Grok Bot ready for daily work, such as drafting replies, sorting requests, or walking through a repeatable office task. Product pricing stays with the provider.",
+    sectors: ["Owners", "Office managers", "Small teams", "Local operators"],
+    workflows: [
+      { title: "Account and workspace setup", description: "Get the workspace ready, name the first jobs the bot should help with, and keep logins with the business." },
+      { title: "First useful tasks", description: "Start with a few repeatable jobs, such as drafting a reply, summarizing a request, or turning notes into a checklist." },
+      { title: "Handoff to the team", description: "Show the owner or office manager how to use it, what to review, and when a person should take over." },
+    ],
+    localInsight: "Setup is useful when someone on the team will actually open the tool during the week. Dre keeps the first setup small so the owner can see whether it belongs in the daily routine.",
+    faq: [
+      { question: "Is this an official Grok Bot partnership?", answer: "Dre provides Grok Bot setup as an independent service. This page uses no official logos and does not speak for the product maker." },
+      { question: "Do you publish Grok Bot pricing?", answer: "No. Product pricing comes from the provider. Dre's setup help is scoped in a conversation after you describe the work you want help with." },
     ],
   },
   {

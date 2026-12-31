@@ -22,7 +22,7 @@ const PRODUCTS = [
     price: "$39",
     cadence: "one-time",
     tagline:
-      "Real macOS agent trajectories in LoRA-ready JSONL — skip weeks of hand-labeling your GUI agent's training data.",
+      "Real macOS agent trajectories in LoRA-ready JSONL. Skip weeks of hand-labeling your GUI agent's training data.",
     features: [
       "500+ verified trajectories from a production agent loop",
       "Goal → action → verified outcome, every row",
@@ -43,7 +43,7 @@ const PRODUCTS = [
       "Multi-agent pipeline: cluster → outline → draft → publish",
       "Local LLM inference (MLX/Ollama-compatible)",
       "WordPress REST + headless CMS targets included",
-      "Rate-limit aware and resumable — built for unattended runs",
+      "Rate-limit aware and resumable, built for unattended runs",
     ],
     // PLACEHOLDER — replace with new plan checkout URL
     href: "https://whop.com/checkout/plan_FTJzUxLHFWn0B",
@@ -54,7 +54,7 @@ const PRODUCTS = [
     price: "$197",
     cadence: "/month · founder tier",
     tagline:
-      "Multi-agent outbound that reads pages instead of scraping patterns — finds, qualifies, and personalizes autonomously.",
+      "Multi-agent outbound that reads pages instead of scraping patterns. Finds, qualifies, and personalizes autonomously.",
     features: [
       "Discovery agents that read pages like a human would",
       "ICP-scored qualification on autopilot",

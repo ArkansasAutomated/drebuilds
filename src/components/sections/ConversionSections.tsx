@@ -1,6 +1,15 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, FileText, Gauge, Link2, MapPin, MessageSquareText, ShieldCheck } from "lucide-react";
 import { locationPages, servicePages } from "@/data/seoPages";
+import { industryPages } from "@/data/industryPages";
+
+const featuredOffers = servicePages.filter((service) =>
+  ["ai-agents", "ai-integrations", "grok-bot-setup"].includes(service.slug),
+);
+
+const otherServices = servicePages.filter(
+  (service) => !["ai-agents", "ai-integrations", "grok-bot-setup"].includes(service.slug),
+);
 
 const outcomes = [
   { icon: MessageSquareText, title: "Respond while leads are still looking", body: "Capture calls and forms, qualify the request, and put the next action in front of the right person." },
@@ -17,21 +26,65 @@ const process = [
 ];
 
 const faqs = [
-  ["What does DREBUILDS automate?", "DREBUILDS automates repetitive business workflows involving lead intake, follow-up, documents, scheduling, reporting, customer communication, and system-to-system data movement. AI is used when language or judgment support is useful; deterministic rules handle work that needs consistency."],
-  ["Is AI automation practical for a small Arkansas business?", "Yes—if the first project is narrow and measurable. Small teams often benefit from automating a process that repeats every day, such as responding to new leads, collecting documents, updating records, or sending status communications."],
+  ["What does DREBUILDS set up?", "Dre sets up custom AI agents, AI integrations, and Grok Bot for local businesses. The work starts with one repetitive process, such as lead reply, scheduling, intake, or document handling."],
+  ["Is AI automation practical for a small Arkansas business?", "Yes, if the first project is narrow and measurable. Small teams often benefit from automating a process that repeats every day, such as responding to new leads, collecting documents, updating records, or sending status communications."],
   ["Will we need to replace our current software?", "Usually not. Most projects improve the connections between tools already in use. A replacement is only recommended when the current system cannot reliably support the required workflow."],
   ["How do you protect our data?", "Each project begins with data minimization, access controls, platform ownership, logging, retention, and human-approval requirements. Sensitive decisions are not handed to an unrestricted AI model."],
-  ["What happens after the free audit?", "You receive a prioritized view of automation opportunities and a recommended first workflow. If there is a strong fit, DREBUILDS can scope and implement it; there is no obligation to proceed."],
+  ["What happens after the free audit?", "You receive a prioritized view of automation opportunities and a recommended first workflow. If there is a strong fit, Dre can scope and implement it. There is no obligation to proceed."],
 ];
 
 export const ConversionSections = () => (
   <>
     <section className="border-y border-border bg-card/40 py-5">
       <div className="container mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-6 font-mono text-xs text-muted-foreground">
-        <span className="text-primary">ARKANSAS-BASED</span>
-        <span>Human-controlled automation</span>
-        <span>Works with existing tools</span>
-        <span>Start with one measurable workflow</span>
+        <span className="text-primary">FORT SMITH, ARKANSAS</span>
+        <span>Custom AI agents</span>
+        <span>AI integrations</span>
+        <span>Grok Bot setup</span>
+      </div>
+    </section>
+
+    <section id="offers" className="py-24 md:py-32">
+      <div className="container mx-auto max-w-6xl px-6">
+        <p className="section-label mb-4">// THREE_WAYS_TO_START</p>
+        <h2 className="max-w-3xl text-3xl font-bold md:text-5xl">Three clear offers for local owners.</h2>
+        <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
+          Pick the kind of help you need. Each page is written in plain language, with examples of the work involved.
+        </p>
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
+          {featuredOffers.map((service) => (
+            <Link key={service.slug} to={`/services/${service.slug}`} className="group border border-border bg-background p-7 transition-colors hover:border-primary">
+              <p className="font-mono text-xs text-primary">{service.eyebrow}</p>
+              <h3 className="mt-4 text-xl font-semibold">{service.name}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{service.description}</p>
+              <span className="mt-6 inline-flex items-center gap-2 text-sm group-hover:text-primary">Read more <ArrowRight className="h-4 w-4" /></span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" className="border-y border-border bg-card/30 py-24 md:py-32">
+      <div className="container mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+        <div>
+          <p className="section-label mb-4">// FIRST_WORKFLOW_QUIZ</p>
+          <h2 className="text-3xl font-bold md:text-5xl">See which workflow to automate first.</h2>
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+            Answer six questions about calls, scheduling, follow-up, and paperwork. The quiz shows a suggested first workflow and a labeled estimate of staff time. You can view the result without sharing contact information.
+          </p>
+          <Link to="/quiz" className="mt-8 inline-flex items-center gap-2 bg-primary px-6 py-3 font-semibold text-primary-foreground">
+            Take the quiz <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="border border-border bg-background p-7">
+          <p className="font-mono text-xs text-primary">What you get</p>
+          <ul className="mt-5 space-y-3 text-muted-foreground">
+            <li className="flex gap-3"><Check className="mt-1 h-4 w-4 text-primary" /> A recommended first workflow</li>
+            <li className="flex gap-3"><Check className="mt-1 h-4 w-4 text-primary" /> An estimated range of weekly staff time</li>
+            <li className="flex gap-3"><Check className="mt-1 h-4 w-4 text-primary" /> The assumptions behind the estimate</li>
+            <li className="flex gap-3"><Check className="mt-1 h-4 w-4 text-primary" /> An optional path to the free audit</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -54,17 +107,49 @@ export const ConversionSections = () => (
       </div>
     </section>
 
+    <section id="partnership" className="border-y border-border bg-card/30 py-24 md:py-32">
+      <div className="container mx-auto max-w-6xl px-6">
+        <p className="section-label mb-4">// MONTHLY_PARTNERSHIP</p>
+        <h2 className="max-w-3xl text-3xl font-bold md:text-5xl">Keep the workflow working after launch.</h2>
+        <p className="mt-5 max-w-3xl text-lg text-muted-foreground">
+          After the first system is live, Dre can stay on as a monthly partner. He watches for breaks, fixes connections when tools change, and maps the next workflow only when the current one is stable. Pricing is discussed directly.
+        </p>
+        <Link to="/partnership" className="mt-8 inline-flex items-center gap-2 font-mono text-sm text-primary hover:underline">
+          See how the monthly partnership works <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+    </section>
+
+    <section id="industries" className="py-24 md:py-32">
+      <div className="container mx-auto max-w-6xl px-6">
+        <p className="section-label mb-4">// INDUSTRY_EXAMPLES</p>
+        <h2 className="text-3xl font-bold md:text-5xl">Examples for the businesses that call first.</h2>
+        <p className="mt-5 max-w-2xl text-muted-foreground">
+          These pages show example workflows. They are illustrations, not client results.
+        </p>
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          {industryPages.map((page) => (
+            <Link key={page.slug} to={`/industries/${page.slug}`} className="border border-border bg-card p-7 hover:border-primary">
+              <p className="font-mono text-xs text-primary">{page.eyebrow}</p>
+              <h3 className="mt-4 text-2xl font-semibold">{page.name}</h3>
+              <p className="mt-3 text-muted-foreground">{page.description}</p>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+
     <section id="services" className="border-y border-border bg-card/30 py-24 md:py-32">
       <div className="container mx-auto max-w-6xl px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="section-label mb-4">// AUTOMATION_SERVICES</p>
-            <h2 className="text-3xl font-bold md:text-5xl">Built around the work—not the latest tool.</h2>
+            <p className="section-label mb-4">// MORE_AUTOMATION_SERVICES</p>
+            <h2 className="text-3xl font-bold md:text-5xl">Other ways Dre can help.</h2>
           </div>
           <Link to="/audit" className="inline-flex items-center gap-2 font-mono text-sm text-primary hover:underline">Find the first workflow <ArrowRight className="h-4 w-4" /></Link>
         </div>
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {servicePages.map((service) => (
+        <div className="mt-12 grid gap-4 md:grid-cols-2">
+          {otherServices.map((service) => (
             <Link key={service.slug} to={`/services/${service.slug}`} className="group border border-border bg-background p-7 transition-colors hover:border-primary">
               <p className="font-mono text-xs text-primary">{service.eyebrow}</p>
               <h3 className="mt-4 text-xl font-semibold">{service.name}</h3>
@@ -76,7 +161,20 @@ export const ConversionSections = () => (
       </div>
     </section>
 
-    <section id="process" className="py-24 md:py-32">
+    <section id="about" className="py-24 md:py-32">
+      <div className="container mx-auto max-w-6xl px-6">
+        <p className="section-label mb-4">// ABOUT_DRE</p>
+        <h2 className="text-3xl font-bold md:text-5xl">Local help from Fort Smith.</h2>
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+          Andre "Dre" Brassfield is based in Fort Smith. He has about 10 years in sales, including work as a national director of sales, and he is a co-founder of River Valley Insider.
+        </p>
+        <Link to="/about" className="mt-8 inline-flex items-center gap-2 font-mono text-sm text-primary hover:underline">
+          Read more about Dre <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+    </section>
+
+    <section id="process" className="border-y border-border bg-card/30 py-24 md:py-32">
       <div className="container mx-auto max-w-6xl px-6">
         <p className="section-label mb-4">// FROM_BOTTLENECK_TO_BUILD</p>
         <h2 className="max-w-3xl text-3xl font-bold md:text-5xl">A controlled path to production.</h2>
@@ -94,7 +192,7 @@ export const ConversionSections = () => (
             <ShieldCheck className="mt-1 h-7 w-7 shrink-0 text-primary" />
             <div>
               <h3 className="text-xl font-semibold">Human judgment stays where it belongs.</h3>
-              <p className="mt-2 text-muted-foreground">Permissions, validation, logs, exception queues, and approval steps are designed before launch—not added after something breaks.</p>
+              <p className="mt-2 text-muted-foreground">Permissions, validation, logs, exception queues, and approval steps are designed before launch, not added after something breaks.</p>
             </div>
           </div>
           <Link to="/audit" className="mt-6 inline-flex shrink-0 items-center gap-2 bg-primary px-6 py-3 font-semibold text-primary-foreground md:ml-8 md:mt-0">Get the free audit <ArrowRight className="h-4 w-4" /></Link>
@@ -102,7 +200,7 @@ export const ConversionSections = () => (
       </div>
     </section>
 
-    <section id="arkansas" className="border-y border-border bg-card/30 py-24 md:py-32">
+    <section id="arkansas" className="py-24 md:py-32">
       <div className="container mx-auto max-w-6xl px-6">
         <div className="max-w-3xl">
           <p className="section-label mb-4">// ARKANSAS_AUTOMATION_PARTNER</p>
@@ -120,12 +218,12 @@ export const ConversionSections = () => (
       </div>
     </section>
 
-    <section id="faq" className="py-24 md:py-32">
+    <section id="faq" className="border-y border-border bg-card/30 py-24 md:py-32">
       <div className="container mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <p className="section-label mb-4">// COMMON_QUESTIONS</p>
           <h2 className="text-3xl font-bold md:text-5xl">Clear answers before you automate.</h2>
-          <p className="mt-5 text-muted-foreground">No vague transformation pitch. Start with the business process, the measurable outcome, and the safeguards.</p>
+          <p className="mt-5 text-muted-foreground">Start with the business process, the measurable outcome, and the safeguards.</p>
         </div>
         <div className="divide-y divide-border border-y border-border">
           {faqs.map(([question, answer]) => (
@@ -143,10 +241,11 @@ export const ConversionSections = () => (
         <div>
           <p className="font-mono text-xs text-primary">// NEXT_ACTION</p>
           <h2 className="mt-3 text-3xl font-bold">Find the workflow costing you the most time.</h2>
-          <p className="mt-3 text-muted-foreground">The audit is free, practical, and designed for Arkansas operators.</p>
+          <p className="mt-3 text-muted-foreground">Take the quiz, request the free audit, or call Dre.</p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link to="/audit" className="inline-flex items-center justify-center gap-2 bg-primary px-6 py-3 font-semibold text-primary-foreground">Get my free automation audit <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/quiz" className="inline-flex items-center justify-center gap-2 bg-primary px-6 py-3 font-semibold text-primary-foreground">Take the quiz <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/audit" className="inline-flex items-center justify-center border border-border bg-background px-6 py-3 font-semibold">Get my free automation audit</Link>
           <a href="tel:+14792210524" className="inline-flex items-center justify-center border border-border bg-background px-6 py-3 font-semibold">Call 479-221-0524</a>
         </div>
       </div>

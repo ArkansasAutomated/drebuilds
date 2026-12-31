@@ -11,11 +11,11 @@ const springConfig = {
 
 const navLinks = [
   { label: "~/home", href: "#hero", command: "cd ~/" },
-  { label: "~/outcomes", href: "#outcomes", command: "cat ./outcomes" },
-  { label: "~/services", href: "#services", command: "ls ./services" },
-  { label: "~/process", href: "#process", command: "run ./process" },
-  { label: "~/arkansas", href: "#arkansas", command: "ls ./arkansas" },
-  { label: "~/newsletter", href: "#newsletter", command: "subscribe --log" },
+  { label: "~/offers", href: "#offers", command: "ls ./offers" },
+  { label: "~/quiz", href: "/quiz", command: "run ./quiz" },
+  { label: "~/partnership", href: "/partnership", command: "cat ./monthly" },
+  { label: "~/about", href: "/about", command: "whoami" },
+  { label: "~/audit", href: "/audit", command: "open ./audit" },
 ];
 
 export const MobileCommandCenter = () => {
@@ -24,6 +24,10 @@ export const MobileCommandCenter = () => {
 
   const handleNavClick = (href: string) => {
     setIsOpen(false);
+    if (href.startsWith("/")) {
+      window.location.assign(href);
+      return;
+    }
     const element = document.querySelector(href);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
@@ -36,7 +40,7 @@ export const MobileCommandCenter = () => {
       <AnimatePresence>
         {!isOpen && (
           <motion.button
-            className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-primary rounded-sm flex items-center justify-center glow-amber-box md:hidden"
+            className="fixed bottom-24 right-4 z-50 flex h-12 w-12 items-center justify-center rounded-sm bg-primary glow-amber-box md:hidden"
             onClick={() => setIsOpen(true)}
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
