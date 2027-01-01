@@ -1,28 +1,10 @@
 import { Link } from "react-router-dom";
 import { PageShell } from "@/components/layout/PageShell";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { getPageMeta } from "@/lib/pageMeta";
 
 const About = () => {
-  usePageMeta({
-    title: "About Dre Brassfield | DREBUILDS",
-    description:
-      "Andre Brassfield is based in Fort Smith, Arkansas. He has about 10 years in sales, including work as a national director of sales, and is a co-founder of River Valley Insider.",
-    canonical: "https://www.drebuilds.online/about",
-    schema: {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      name: "Andre Brassfield",
-      alternateName: "Dre",
-      jobTitle: "AI automation consultant",
-      url: "https://www.drebuilds.online/about",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Fort Smith",
-        addressRegion: "AR",
-        addressCountry: "US",
-      },
-    },
-  });
+  usePageMeta(getPageMeta("/about"));
 
   return (
     <PageShell>

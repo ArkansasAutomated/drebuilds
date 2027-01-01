@@ -1,10 +1,13 @@
 import { useParams, Link } from "react-router-dom";
 import { getPost } from "@/lib/blog";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { getPageMeta } from "@/lib/pageMeta";
 import NotFound from "./NotFound";
 
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
   const post = slug ? getPost(slug) : undefined;
+  usePageMeta(getPageMeta(slug ? `/blog/${slug}` : "/blog"));
 
   if (!post) return <NotFound />;
 

@@ -24,10 +24,18 @@ if (!isSupabaseConfigured) {
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";
 
+const memoryStorage = {
+  getItem: (_key: string) => null,
+  setItem: (_key: string, _value: string) => {},
+  removeItem: (_key: string) => {},
+};
+
+const isBrowser = typeof window !== "undefined";
+
 export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
-    storage: localStorage,
-    persistSession: true,
-    autoRefreshToken: true,
+    storage: isBrowser ? localStorage : memoryStorage,
+    persistSession: isBrowser,
+    autoRefreshToken: isBrowser,
   }
 });

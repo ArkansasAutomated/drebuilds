@@ -7,6 +7,9 @@
   <url><loc>https://www.drebuilds.online/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.drebuilds.online/products</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.drebuilds.online/blog</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://www.drebuilds.online/blog/obsidian-agentic-workflows</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://www.drebuilds.online/blog/running-27b-models-on-16gb-mac</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://www.drebuilds.online/blog/zero-marginal-cost-ai-automation</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://www.drebuilds.online/services/ai-agents</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.drebuilds.online/services/ai-integrations</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.drebuilds.online/services/grok-bot-setup</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>

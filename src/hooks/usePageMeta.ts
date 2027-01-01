@@ -5,9 +5,10 @@ type PageMeta = {
   description: string;
   canonical: string;
   schema?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
 };
 
-export const usePageMeta = ({ title, description, canonical, schema }: PageMeta) => {
+export const usePageMeta = ({ title, description, canonical, schema, noindex }: PageMeta) => {
   useEffect(() => {
     document.title = title;
 
@@ -39,6 +40,14 @@ export const usePageMeta = ({ title, description, canonical, schema }: PageMeta)
     }
     canonicalLink.href = canonical;
 
+    let robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (!robots) {
+      robots = document.createElement("meta");
+      robots.setAttribute("name", "robots");
+      document.head.appendChild(robots);
+    }
+    robots.setAttribute("content", noindex ? "noindex, nofollow" : "index, follow");
+
     const schemaId = "page-schema";
     document.getElementById(schemaId)?.remove();
     if (schema) {
@@ -50,5 +59,5 @@ export const usePageMeta = ({ title, description, canonical, schema }: PageMeta)
     }
 
     return () => document.getElementById(schemaId)?.remove();
-  }, [canonical, description, schema, title]);
+  }, [canonical, description, noindex, schema, title]);
 };

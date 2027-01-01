@@ -1,14 +1,10 @@
 import { PageShell } from "@/components/layout/PageShell";
 import { StorefrontSection } from "@/components/sections/StorefrontSection";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { getPageMeta } from "@/lib/pageMeta";
 
 const Products = () => {
-  usePageMeta({
-    title: "Developer products | DREBUILDS",
-    description:
-      "Developer products from Dre Builds, including the Experience Buffer Dataset, Programmatic SEO Engine, and Cold Outreach Agent Framework.",
-    canonical: "https://www.drebuilds.online/products",
-  });
+  usePageMeta(getPageMeta("/products"));
 
   return (
     <PageShell>

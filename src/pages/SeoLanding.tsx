@@ -5,6 +5,7 @@ import { SiteNav } from "@/components/layout/SiteNav";
 import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
 import { locationPages, servicePages } from "@/data/seoPages";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { getPageMeta } from "@/lib/pageMeta";
 
 type SeoLandingProps = { type: "location" | "service" };
 
@@ -19,33 +20,7 @@ export default function SeoLanding({ type }: SeoLandingProps) {
 
 function SeoLandingContent({ type, page, pages }: SeoLandingProps & { page: (typeof locationPages)[number]; pages: typeof locationPages }) {
   const path = type === "location" ? `/arkansas/${page.slug}` : `/services/${page.slug}`;
-  const canonical = `https://www.drebuilds.online${path}`;
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: page.faq.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
-    })),
-  };
-  const serviceSchema = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "DREBUILDS",
-    url: canonical,
-    telephone: "+1-479-221-0524",
-    areaServed: type === "location" ? `${page.name}, Arkansas` : "Arkansas",
-    description: page.description,
-    serviceType: type === "location" ? "AI and workflow automation" : page.name,
-  };
-
-  usePageMeta({
-    title: `${page.title} | DREBUILDS`,
-    description: page.description,
-    canonical,
-    schema: [serviceSchema, faqSchema],
-  });
+  usePageMeta(getPageMeta(path));
 
   const related = pages.filter((item) => item.slug !== page.slug).slice(0, 4);
 

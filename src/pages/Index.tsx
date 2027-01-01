@@ -9,6 +9,7 @@ import { SiteNav } from "@/components/layout/SiteNav";
 import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
 import { useExitIntent } from "@/hooks/useExitIntent";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { getPageMeta } from "@/lib/pageMeta";
 
 const Index = () => {
   const [showExitIntent, setShowExitIntent] = useState(false);
@@ -18,34 +19,7 @@ const Index = () => {
     onTrigger: () => setShowExitIntent(true),
   });
 
-  usePageMeta({
-    title: "AI Automation for Arkansas Businesses | DREBUILDS",
-    description:
-      "Dre Brassfield sets up custom AI agents, AI integrations, and Grok Bot for local businesses in Fort Smith and across Arkansas. Start with a free audit or the workflow quiz.",
-    canonical: "https://www.drebuilds.online/",
-    schema: {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      name: "DREBUILDS",
-      url: "https://www.drebuilds.online/",
-      telephone: "+1-479-221-0524",
-      email: "andrebrassfield@gmail.com",
-      areaServed: "Arkansas",
-      founder: "Andre Brassfield",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Fort Smith",
-        addressRegion: "AR",
-        addressCountry: "US",
-      },
-      serviceType: [
-        "Custom AI agents",
-        "AI integrations",
-        "Grok Bot setup",
-        "Monthly AI partnership",
-      ],
-    },
-  });
+  usePageMeta(getPageMeta("/"));
 
   return (
     <>

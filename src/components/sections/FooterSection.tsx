@@ -4,12 +4,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronRight, Mail, Phone, Youtube, Github } from "lucide-react";
 import logoPrimary from "@/assets/brand/dre-builds-logo-primary-transparent.svg";
 
-const springConfig = {
-  mass: 1,
-  stiffness: 120,
-  damping: 14,
-};
-
 const navLinks = [
   { path: "~/home", label: "Home", href: "/" },
   { path: "~/quiz", label: "Workflow quiz", href: "/quiz" },
@@ -35,24 +29,14 @@ export const FooterSection = () => {
       
       <div className="container mx-auto px-6 max-w-6xl relative z-10">
         {/* Section Label */}
-        <motion.div
-          className="section-label mb-8"
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
+        <div className="section-label mb-8">
           // ROOT_DIRECTORY
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
           {/* Logo & Tagline */}
-          <motion.div
+          <div
             className="md:col-span-1"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ type: "spring", ...springConfig }}
           >
             <img
               src={logoPrimary}
@@ -65,15 +49,11 @@ export const FooterSection = () => {
             <p className="font-mono text-xs text-primary/60">
               Built with love & automation
             </p>
-          </motion.div>
+          </div>
 
           {/* Navigation */}
-          <motion.div
+          <div
             className="md:col-span-1"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ type: "spring", ...springConfig, delay: 0.1 }}
           >
             <h3 className="font-mono text-sm text-muted-foreground mb-4">
               $ ls ./
@@ -90,15 +70,11 @@ export const FooterSection = () => {
                 </Link>
               ))}
             </nav>
-          </motion.div>
+          </div>
 
           {/* Social Links */}
-          <motion.div
+          <div
             className="md:col-span-1"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ type: "spring", ...springConfig, delay: 0.2 }}
           >
             <h3 className="font-mono text-sm text-muted-foreground mb-4">
               $ whoami --socials
@@ -146,7 +122,7 @@ export const FooterSection = () => {
                 </a>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
         <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-border/50 pt-8 font-mono text-xs text-muted-foreground">
           <a href="https://arkansasautomated.com" target="_blank" rel="noreferrer" className="hover:text-primary">Arkansas Automated</a>
@@ -154,12 +130,8 @@ export const FooterSection = () => {
         </div>
 
         {/* Bottom Bar */}
-        <motion.div
+        <div
           className="mt-16 pt-8 border-t border-border/50 flex flex-col md:flex-row items-center justify-between gap-4"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
         >
           <p className="font-mono text-xs text-muted-foreground">
             © {new Date().getFullYear()} Dre Builds. All rights reserved.
@@ -167,7 +139,7 @@ export const FooterSection = () => {
           <p className="font-mono text-xs text-muted-foreground">
             <span className="text-primary">&gt;_</span> exit 0
           </p>
-        </motion.div>
+        </div>
       </div>
     </footer>
   );
