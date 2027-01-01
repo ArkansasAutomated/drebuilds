@@ -5,9 +5,12 @@ import { AuditSuccess } from "@/components/audit/AuditSuccess";
 import { BlinkingCursor } from "@/components/ui/BlinkingCursor";
 import { SiteNav } from "@/components/layout/SiteNav";
 import { MobileCtaBar } from "@/components/layout/MobileCtaBar";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { getPageMeta } from "@/lib/pageMeta";
 
 const Audit = () => {
   const { status, errorMessage, submit, reset } = useAuditLeadSubmission();
+  usePageMeta(getPageMeta("/audit"));
 
   return (
     <main className="relative min-h-screen bg-background bg-grid bg-noise pb-24 md:pb-0">

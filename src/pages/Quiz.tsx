@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { getPageMeta } from "@/lib/pageMeta";
 import {
   QUIZ_AFTER_HOURS_OPTIONS,
   QUIZ_BUSINESS_OPTIONS,
@@ -42,20 +43,7 @@ const Quiz = () => {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Partial<QuizAnswers>>({});
 
-  usePageMeta({
-    title: "Which workflow should you automate first? | DREBUILDS",
-    description:
-      "A short quiz for local business owners. See which workflow to automate first and a labeled estimate of staff time. No contact info required to view the result.",
-    canonical: "https://www.drebuilds.online/quiz",
-    schema: {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      name: "Workflow first-step quiz",
-      url: "https://www.drebuilds.online/quiz",
-      applicationCategory: "BusinessApplication",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    },
-  });
+  usePageMeta(getPageMeta("/quiz"));
 
   const result = useMemo(
     () => (isCompleteQuiz(answers) ? scoreQuiz(answers) : null),

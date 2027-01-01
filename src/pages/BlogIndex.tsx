@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
 import { getAllPosts } from "@/lib/blog";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { getPageMeta } from "@/lib/pageMeta";
 
 const BlogIndex = () => {
   const posts = getAllPosts();
+  usePageMeta(getPageMeta("/blog"));
 
   return (
     <div className="min-h-screen bg-background">

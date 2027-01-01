@@ -47,6 +47,23 @@ test("injects unique title canonical h1 and body", () => {
   assert.doesNotMatch(html, /rel="canonical" href="https:\/\/www\.drebuilds\.online\/"/);
 });
 
+test("injects rendered app html and schema", () => {
+  const html = applyRouteToHtml(
+    shell,
+    {
+      path: "/",
+      title: "AI Automation for Arkansas Businesses | DREBUILDS",
+      description: "home desc",
+      canonical: "https://www.drebuilds.online/",
+      schema: { "@type": "Organization", name: "DREBUILDS" },
+    },
+    '<main><h1>Put AI to work</h1><a href="/audit">Free audit</a></main>',
+  );
+  assert.match(html, /href="\/audit"/);
+  assert.match(html, /application\/ld\+json/);
+  assert.match(html, /DREBUILDS/);
+});
+
 test("writes one html file per public route plus 404.html", () => {
   const dir = mkdtempSync(path.join(tmpdir(), "dre-160-"));
   try {

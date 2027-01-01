@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { PageShell } from "@/components/layout/PageShell";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { getPageMeta } from "@/lib/pageMeta";
 
 const monthlyWork = [
   "Watch the live workflow for failed runs, missed alerts, and steps people are skipping.",
@@ -11,21 +12,7 @@ const monthlyWork = [
 ];
 
 const Partnership = () => {
-  usePageMeta({
-    title: "Monthly AI partnership for local businesses | DREBUILDS",
-    description:
-      "Ongoing monthly help from Dre Brassfield after the first AI workflow is live. What happens each month, how it starts, and who it is for. Pricing is discussed directly.",
-    canonical: "https://www.drebuilds.online/partnership",
-    schema: {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      name: "Monthly AI integration partnership",
-      provider: { "@type": "ProfessionalService", name: "DREBUILDS" },
-      areaServed: "Arkansas",
-      description:
-        "Ongoing monthly support for local businesses after an AI workflow is in place.",
-    },
-  });
+  usePageMeta(getPageMeta("/partnership"));
 
   return (
     <PageShell>

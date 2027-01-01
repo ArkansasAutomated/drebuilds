@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "python3 scripts/gen_blog_content.py && vite build && node scripts/prerender-html.mjs",
+    "build": "python3 scripts/gen_blog_content.py && vite build && vite build --ssr src/entry-server.tsx --outDir dist/server && node scripts/prerender-html.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",

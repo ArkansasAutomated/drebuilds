@@ -2,6 +2,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { PageShell } from "@/components/layout/PageShell";
 import { industryPages } from "@/data/industryPages";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { getPageMeta } from "@/lib/pageMeta";
 
 const IndustryLanding = () => {
   const { slug } = useParams();
@@ -12,31 +13,7 @@ const IndustryLanding = () => {
 };
 
 function IndustryContent({ page }: { page: (typeof industryPages)[number] }) {
-  const canonical = `https://www.drebuilds.online/industries/${page.slug}`;
-
-  usePageMeta({
-    title: `${page.title} | DREBUILDS`,
-    description: page.description,
-    canonical,
-    schema: [
-      {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        name: page.title,
-        url: canonical,
-        description: page.description,
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: page.faq.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: { "@type": "Answer", text: item.answer },
-        })),
-      },
-    ],
-  });
+  usePageMeta(getPageMeta(`/industries/${page.slug}`));
 
   return (
     <PageShell>

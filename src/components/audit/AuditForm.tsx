@@ -173,11 +173,8 @@ export const AuditForm = ({ onSubmit, status, errorMessage }: AuditFormProps) =>
   const progressPct = useMemo(() => ((step - 1) / 2) * 100, [step]);
 
   return (
-    <motion.div
+    <div
       className="relative p-6 md:p-10 bg-card border border-border rounded-sm"
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ type: "spring", ...springConfig }}
     >
       <CornerAccent position="tl" size={28} />
       <CornerAccent position="br" size={28} />
@@ -459,21 +456,14 @@ export const AuditForm = ({ onSubmit, status, errorMessage }: AuditFormProps) =>
           )}
         </div>
       </form>
-    </motion.div>
+    </div>
   );
 };
 
 // ---------- Sub-components ----------
 
 const StepFrame = ({ children }: { children: React.ReactNode }) => (
-  <motion.div
-    initial={{ opacity: 0, x: 30 }}
-    animate={{ opacity: 1, x: 0 }}
-    exit={{ opacity: 0, x: -30 }}
-    transition={{ type: "spring", ...springConfig }}
-  >
-    {children}
-  </motion.div>
+  <div>{children}</div>
 );
 
 const FieldGroup = ({

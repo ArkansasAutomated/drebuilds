@@ -1,13 +1,6 @@
-import { motion } from "framer-motion";
 import { CornerAccent } from "@/components/decorative/CornerAccent";
 import { NewsletterCapture } from "@/components/NewsletterCapture";
 import { Mail } from "lucide-react";
-
-const springConfig = {
-  mass: 1,
-  stiffness: 120,
-  damping: 14,
-};
 
 export const NewsletterSection = () => {
   return (
@@ -17,23 +10,13 @@ export const NewsletterSection = () => {
       
       <div className="container mx-auto px-6 max-w-3xl relative z-10">
         {/* Section Label */}
-        <motion.div
-          className="section-label mb-4"
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
+        <div className="section-label mb-4">
           // ALPHA_CHANNEL
-        </motion.div>
+        </div>
 
         {/* Content Card */}
-        <motion.div
+        <div
           className="relative p-8 md:p-12 bg-card border border-border rounded-sm"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ type: "spring", ...springConfig }}
         >
           {/* Corner Accents */}
           <CornerAccent position="tl" size={28} />
@@ -41,15 +24,11 @@ export const NewsletterSection = () => {
 
           <div className="text-center">
             {/* Icon */}
-            <motion.div
+            <div
               className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-sm mb-6"
-              initial={{ scale: 0 }}
-              whileInView={{ scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ type: "spring", ...springConfig, delay: 0.2 }}
             >
               <Mail className="w-8 h-8 text-primary" />
-            </motion.div>
+            </div>
 
             {/* Header */}
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -67,7 +46,7 @@ export const NewsletterSection = () => {
               <span className="font-mono text-primary/60">$</span> We respect your privacy. Unsubscribe anytime.
             </p>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
